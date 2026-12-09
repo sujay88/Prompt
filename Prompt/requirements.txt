@@ -1,0 +1,6 @@
+google-genai
+python-dotenv
+pandas
+pyarrow
+python-frontmatter
+Jinja2

@@ -2,6 +2,7 @@
 name: Real-Time Country Capital Finder
 model: gemini-4-hydrogen
 temperature: 0.2
+prompt_id: ""
 ---
 
 # System Prompt

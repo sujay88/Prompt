@@ -28,7 +28,7 @@ PROMPT_FILES = ("pq1.parquet", "pq2.parquet", "pq3.parquet")
 REQUEST_TIMEOUT_SECONDS = 10
 MAX_RETRIES = 0
 # Choose "uat" for the local API-key flow or "prod" for Vertex AI/Cloud Run.
-RUN_ENV = "prod"
+RUN_ENV = os.getenv("RUN_ENV", "prod")
 
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")

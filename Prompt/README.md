@@ -33,14 +33,15 @@ The Markdown template in `prompt/country.md` is rendered locally with each
 
 ## Production on Cloud Run
 
-The Cloud Run service account must have permission to use Vertex AI and access
-the saved prompt. No Gemini API key or `creds.env` is used in production.
+Run the image as a Cloud Run Job. Its service account must have permission to
+use Vertex AI and access the saved prompt. No Gemini API key or `creds.env` is
+used in production.
 
-Set `RUN_ENV = "prod"` in `code/caller.py` and configure
-`GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` in `config.py`. For each
-Markdown template, set `prompt_id` to update an existing Vertex prompt or
-leave it blank to create one. Use Application Default Credentials when running
-the sync command:
+Set `RUN_ENV=prod`, `GOOGLE_CLOUD_PROJECT`, and `GOOGLE_CLOUD_LOCATION` in the
+runtime environment. The location defaults to `us-central1`. For each Markdown
+template, set `prompt_id` to update an existing Vertex prompt or leave it blank
+to create one. Use Application Default Credentials when running the sync
+command:
 
 ```powershell
 python -m code.caller --sync-vertex-prompt
@@ -56,3 +57,27 @@ filesystem is not durable across instances or deployments.
 Normal production runs retrieve the IDs from the Markdown front matter and
 supply each Parquet question as the `{pq}` variable. After changing a template,
 run the sync command again to update its configured prompt.
+
+## Docker
+
+Build the image from the project directory:
+
+```powershell
+docker build -t prompt-runner .
+```
+
+By default, the container runs the production Vertex AI flow. Supply the
+project and location as environment variables and provide Application Default
+Credentials at runtime (Cloud Run supplies credentials through its service
+account):
+
+```powershell
+docker run --rm -e GOOGLE_CLOUD_PROJECT=your-project prompt-runner
+```
+
+For UAT, pass the API key as an environment variable; it is not included in the
+image:
+
+```powershell
+docker run --rm -e RUN_ENV=uat -e GEMINI_API_KEY=your-key prompt-runner
+```

@@ -1,5 +1,7 @@
 """Google Cloud settings used by the production Vertex AI flow."""
 
-# Set these values for the Google Cloud project and region hosting Vertex AI.
-GOOGLE_CLOUD_PROJECT = ""
-GOOGLE_CLOUD_LOCATION = "us-central1"
+import os
+
+# Set these environment variables for the Google Cloud project and Vertex AI region.
+GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT", "")
+GOOGLE_CLOUD_LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
